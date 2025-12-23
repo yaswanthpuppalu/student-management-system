@@ -1,0 +1,35 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow-hover">
+                <div class="card-header bg-danger text-white text-center">
+                    <h4>Confirm Delete</h4>
+                </div>
+
+                <div class="card-body text-center">
+                    <p>
+                        Are you sure you want to delete
+                        <strong>{{ student.name }}</strong>?
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <button class="btn btn-danger">Yes, Delete</button>
+                        <a href="{% url 'students' %}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

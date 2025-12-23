@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+{% extends 'myapp/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center">
+        <span><h2 class="text-center">Students Information</h2></span>
+        <span><a href="{% url 'register' %}" class="btn btn-outline-primary">Add Student</a></span>
+    </div>
+
+    <ul class="list-group list-group-flush">
+
+        <table class="table table-bordered table-hover shadow-hover">
+        <thead class="table-info">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Address</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Course</th>
+            <th>Date Registered</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for student in studentslist %}
+            <tr>
+                <td>{{ student.sid }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.age }}</td>
+                <td>{{ student.address }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.phone }}</td>
+                <td>{{ student.course }}</td>
+                <td>{{ student.date }}</td>
+
+                <td class="flex-wrap justify-content-center gap-2 ">
+
+                    <a href="{% url 'view' student.sid %}" class="btn btn-outline-success btn-xs">
+                        <i class="bi bi-eye-fill"></i>
+                    </a>
+
+                    
+                    
+                    <a href="{% url 'delete' student.sid %}" class="btn btn-outline-danger btn-xs" onclick="return confirm('Are you sure you want to delete this student?');"><i class="bi bi-trash-fill"></i></a><br>
+
+                    <a href="{% url 'edit' student.sid %}" class="btn btn-outline-info btn-xs">
+                        <i class="bi bi-pencil-square"></i>
+
+                    </a>
+                </td>
+
+            </tr>
+        {% endfor %}
+        </tbody>
+
+        </table>
+    </ul>
+
+{% endblock %}
+
+    </div>

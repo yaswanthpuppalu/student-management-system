@@ -1,0 +1,96 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<p class="h1 text-center text-success">EDIT PAGE</p>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow-hover">
+                <div class="card-header bg-primary text-white text-center">
+                    <p class="h2">Edit Student</p>
+                </div>
+
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- ID -->
+                        <div class="mb-3">
+                            <input type="number" class="form-control"
+                                   value="{{ student.sid }}" disabled>
+                            <input type="hidden" name="sid" value="{{ student.sid }}">
+                        </div>
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <input type="text" name="name"
+                                   value="{{ student.name }}"
+                                   class="form-control"
+                                   placeholder="Name">
+                        </div>
+
+                        <!-- Age -->
+                        <div class="mb-3">
+                            <input type="number" name="age"
+                                   value="{{ student.age }}"
+                                   class="form-control"
+                                   placeholder="Age">
+                        </div>
+
+                        <!-- Address -->
+                        <div class="mb-3">
+                            <input type="text" name="address"
+                                   value="{{ student.address }}"
+                                   class="form-control"
+                                   placeholder="Address">
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <input type="email" name="email"
+                                   value="{{ student.email }}"
+                                   class="form-control"
+                                   placeholder="Email">
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            <input type="text" name="phone"
+                                   value="{{ student.phone }}"
+                                   class="form-control"
+                                   placeholder="Phone">
+                        </div>
+
+                        <!-- Course -->
+                        <div class="mb-3">
+                            <input type="text" name="course"
+                                   value="{{ student.course }}"
+                                   class="form-control"
+                                   placeholder="Course">
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-outline-primary">
+                                Save
+                            </button>
+                            <a href="{% url 'students' %}"
+                               class="btn btn-outline-danger">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    
+</div>
+
+{% endblock %}
